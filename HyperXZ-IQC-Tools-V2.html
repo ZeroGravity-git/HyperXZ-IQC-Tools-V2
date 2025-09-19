@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperXZ-IQC-Tools - Generator Quotes Berbakat</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #f7f7f7;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f6fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #636e72;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .color-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .color-input {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .color-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-generate {
+            background: var(--success);
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-generate:hover {
+            background: #00a882;
+        }
+        
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        #quotePreview {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            max-width: 100%;
+        }
+        
+        .quote-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .suggestion-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .suggestion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .suggestion-text {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion-author {
+            text-align: right;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .steps {
+            margin-top: 30px;
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-suggestions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>HyperXZ IQC Tools</span></div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>Generator Quotes Kreatif</h1>
+            <p>Buat quotes inspiratif dengan desain menakjubkan hanya dalam hitungan detik. Unggah dan bagikan karya Anda dengan mudah!</p>
+        </section>
+        
+        <div class="card">
+            <h2 class="card-title">Buat Quotes Anda</h2>
+            
+            <form id="quoteForm">
+                <div class="form-group">
+                    <label for="senderName">Nama Pengirim</label>
+                    <input type="text" id="senderName" placeholder="Masukkan nama Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quoteText">Isi Quotes</label>
+                    <textarea id="quoteText" placeholder="Tulis quotes inspiratif Anda di sini..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="textSize">Ukuran Teks (px)</label>
+                    <input type="number" id="textSize" value="24" min="10" max="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="textColor">Warna Teks</label>
+                    <div class="color-group">
+                        <input type="color" id="textColor" value="#2d3436" class="color-input">
+                        <div class="color-preview" id="textColorPreview" style="background-color: #2d3436"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chatSize">Ukuran Chat (px)</label>
+                    <input type="number" id="chatSize" value="300" min="100" max="800">
+                </div>
+                
+                <div class="form-group">
+                    <label for="chatColor">Warna Chat</label>
+                    <div class="color-group">
+                        <input type="color" id="chatColor" value="#a29bfe" class="color-input">
+                        <div class="color-preview" id="chatColorPreview" style="background-color: #a29bfe"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="canvasSize">Ukuran Canvas (px)</label>
+                    <input type="number" id="canvasSize" value="500" min="200" max="1200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="canvasColor">Warna Canvas</label>
+                    <div class="color-group">
+                        <input type="color" id="canvasColor" value="#f7f7f7" class="color-input">
+                        <div class="color-preview" id="canvasColorPreview" style="background-color: #f7f7f7"></div>
+                    </div>
+                </div>
+                
+                <button type="button" id="generateBtn" class="btn btn-generate">Generate Quotes</button>
+            </form>
+            
+            <div class="preview-container">
+                <canvas id="quotePreview"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">Saran Quotes</h2>
+            <p>Klik pada salah satu quotes di bawah untuk menggunakannya:</p>
+            
+            <div class="quote-suggestions">
+                <div class="suggestion-card" data-quote="Hidup adalah perjalanan, bukan tujuan. Nikmati setiap langkahnya." data-author="Unknown">
+                    <p class="suggestion-text">"Hidup adalah perjalanan, bukan tujuan. Nikmati setiap langkahnya."</p>
+                    <p class="suggestion-author">- Unknown</p>
+                </div>
+                
+                <div class="suggestion-card" data-quote="Kesuksesan bukanlah akhir, kegagalan bukanlah halangan. Yang penting adalah keberanian untuk melanjutkan." data-author="Winston Churchill">
+                    <p class="suggestion-text">"Kesuksesan bukanlah akhir, kegagalan bukanlah halangan. Yang penting adalah keberanian untuk melanjutkan."</p>
+                    <p class="suggestion-author">- Winston Churchill</p>
+                </div>
+                
+                <div class="suggestion-card" data-quote="Jadilah diri sendiri karena semua orang sudah mengambil peran mereka." data-author="Oscar Wilde">
+                    <p class="suggestion-text">"Jadilah diri sendiri karena semua orang sudah mengambil peran mereka."</p>
+                    <p class="suggestion-author">- Oscar Wilde</p>
+                </div>
+                
+                <div class="suggestion-card" data-quote="Masa depan tergantung pada apa yang kamu lakukan hari ini." data-author="Mahatma Gandhi">
+                    <p class="suggestion-text">"Masa depan tergantung pada apa yang kamu lakukan hari ini."</p>
+                    <p class="suggestion-author">- Mahatma Gandhi</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">Keunggulan HyperXZ-IQC-Tools</h2>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Desain Kreatif</h3>
+                    <p>Hasilkan gambar quotes dengan desain yang estetik dan profesional dalam hitungan detik.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Proses Cepat</h3>
+                    <p>Teknologi canggih kami memungkinkan pembuatan quotes hanya dengan satu klik.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">Kustomisasi Lengkap</h3>
+                    <p>Kontrol penuh atas setiap aspek desain: warna, ukuran, font, dan tata letak.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Simpan & Bagikan</h3>
+                    <p>Mudah menyimpan hasil karya dan membagikannya ke media sosial langsung dari platform.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Responsif</h3>
+                    <p>Desain yang optimal baik untuk desktop maupun perangkat mobile.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Privasi Terjaga</h3>
+                    <p>Semua proses dilakukan di perangkat Anda, tanpa mengunggah data ke server.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">Cara Membuat Quotes</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Isi Formulir</h3>
+                        <p>Masukkan nama pengirim, teks quotes, dan atur preferensi desain sesuai keinginan Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Pratinjau Hasil</h3>
+                        <p>Lihat pratinjau quotes Anda secara real-time di canvas preview.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Kustomisasi</h3>
+                        <p>Jika diperlukan, sesuaikan kembali pengaturan hingga mendapatkan hasil yang sesuai.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Unduh & Bagikan</h3>
+                        <p>Simpan gambar quotes ke perangkat Anda atau bagikan langsung ke media sosial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 HyperXZ-IQC-Tools - Generator Quotes Inspiratif</p>
+          </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('quotePreview');
+            const ctx = canvas.getContext('2d');
+            
+            // Element references
+            const form = document.getElementById('quoteForm');
+            const generateBtn = document.getElementById('generateBtn');
+            const textColorInput = document.getElementById('textColor');
+            const textColorPreview = document.getElementById('textColorPreview');
+            const chatColorInput = document.getElementById('chatColor');
+            const chatColorPreview = document.getElementById('chatColorPreview');
+            const canvasColorInput = document.getElementById('canvasColor');
+            const canvasColorPreview = document.getElementById('canvasColorPreview');
+            
+            // Suggestion cards
+            const suggestionCards = document.querySelectorAll('.suggestion-card');
+            
+            // Update color previews
+            textColorInput.addEventListener('input', function() {
+                textColorPreview.style.backgroundColor = this.value;
+            });
+            
+            chatColorInput.addEventListener('input', function() {
+                chatColorPreview.style.backgroundColor = this.value;
+            });
+            
+            canvasColorInput.addEventListener('input', function() {
+                canvasColorPreview.style.backgroundColor = this.value;
+            });
+            
+            // Suggestion card click event
+            suggestionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const quote = this.getAttribute('data-quote');
+                    const author = this.getAttribute('data-author');
+                    
+                    document.getElementById('quoteText').value = quote;
+                    document.getElementById('senderName').value = author;
+                });
+            });
+            
+            // Generate quote image
+            generateBtn.addEventListener('click', function() {
+                generateQuoteImage();
+            });
+            
+            function generateQuoteImage() {
+                const senderName = document.getElementById('senderName').value || 'Anonymous';
+                const quoteText = document.getElementById('quoteText').value || 'Tulis quotes inspiratif di sini...';
+                const textSize = parseInt(document.getElementById('textSize').value);
+                const textColor = document.getElementById('textColor').value;
+                const chatSize = parseInt(document.getElementById('chatSize').value);
+                const chatColor = document.getElementById('chatColor').value;
+                const canvasSize = parseInt(document.getElementById('canvasSize').value);
+                const canvasColor = document.getElementById('canvasColor').value;
+                
+                // Set canvas size
+                canvas.width = canvasSize;
+                canvas.height = canvasSize;
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw background
+                ctx.fillStyle = canvasColor;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Calculate chat bubble position (centered)
+                const chatX = (canvas.width - chatSize) / 2;
+                const chatY = (canvas.height - chatSize) / 2;
+                
+                // Draw chat bubble
+                ctx.fillStyle = chatColor;
+                roundRect(ctx, chatX, chatY, chatSize, chatSize, 20).fill();
+                
+                // Draw text inside chat bubble
+                ctx.fillStyle = textColor;
+                ctx.font = `bold ${textSize}px Arial`;
+                ctx.textAlign = 'center';
+                
+                // Wrap text to fit inside chat bubble
+                const maxWidth = chatSize - 40; // Padding
+                const lines = getLines(ctx, quoteText, maxWidth);
+                
+                const lineHeight = textSize * 1.4;
+                const textY = chatY + (chatSize - (lines.length * lineHeight)) / 2 + textSize;
+                
+                lines.forEach((line, i) => {
+                    ctx.fillText(line, chatX + chatSize / 2, textY + (i * lineHeight));
+                });
+                
+                // Draw sender name
+                ctx.font = `italic ${textSize * 0.7}px Arial`;
+                ctx.fillText(`- ${senderName}`, chatX + chatSize / 2, chatY + chatSize - 20);
+            }
+            
+            // Function to draw rounded rectangle
+            function roundRect(ctx, x, y, width, height, radius) {
+                if (width < 2 * radius) radius = width / 2;
+                if (height < 2 * radius) radius = height / 2;
+                
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + width, y, x + width, y + height, radius);
+                ctx.arcTo(x + width, y + height, x, y + height, radius);
+                ctx.arcTo(x, y + height, x, y, radius);
+                ctx.arcTo(x, y, x + width, y, radius);
+                ctx.closePath();
+                
+                return ctx;
+            }
+            
+            // Function to wrap text
+            function getLines(ctx, text, maxWidth) {
+                const words = text.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                
+                for (let i = 1; i < words.length; i++) {
+                    const word = words[i];
+                    const width = ctx.measureText(currentLine + ' ' + word).width;
+                    
+                    if (width < maxWidth) {
+                        currentLine += ' ' + word;
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    }
+                }
+                
+                lines.push(currentLine);
+                return lines;
+            }
+            
+            // Generate initial quote on page load
+            generateQuoteImage();
+        });
+    </script>
+</body>
+</html>
